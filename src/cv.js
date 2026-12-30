@@ -63,7 +63,7 @@ export const projets = [
 export const experiences = [
   {
     nom: 'Auryntix',
-    role: 'Agence IA et web, Dakar · depuis 2026',
+    role: 'Product Owner · agence IA et web, Dakar · depuis 2026',
     points: [
       'Cadrage et développement du site de l’agence (Next.js, TypeScript).',
       'Refonte d’un site d’entreprise : passage de WordPress à Next.js, administration avec des droits selon le rôle.',
