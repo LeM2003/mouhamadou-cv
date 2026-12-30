@@ -1,42 +1,123 @@
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer base {
-  body {
-    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
-  }
-}
+/* Couleurs et caractères de la marque Diouf Builds. */
+@font-face { font-family: Young; src: url(./assets/polices/YoungSerif-Regular.ttf); font-display: swap; }
+@font-face { font-family: Instr; src: url(./assets/polices/InstrumentSans-Regular.ttf); font-display: swap; }
+@font-face { font-family: Instr; font-weight: 700; src: url(./assets/polices/InstrumentSans-Bold.ttf); font-display: swap; }
 
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.05;
+:root {
+  --ocre: #e5a467;
+  --ocre-clair: #f1bd86;
+  --terre: #6b3214;
+  --nuit: #053d53;
+  --encre: #0b2028;
+  --trait: #b9c8c9;
 }
 
-html {
-  scroll-behavior: smooth;
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--encre);
+  font: 1.0625rem/1.5 Instr, system-ui, sans-serif;
+  font-variant-ligatures: none; /* les logiciels de tri lisent « fi » comme deux lettres */
+  overflow-wrap: anywhere;
 }
 
-::selection {
-  @apply bg-accent text-white;
+* { min-width: 0; }
+
+/* Marges latérales en px et vw : elles ne grossissent pas avec les gros caractères. */
+.page { max-width: 62rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+
+a { color: var(--nuit); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+h1, h2, h3, .marque, .accroche { font-kerning: none; font-family: Young, Georgia, serif; font-weight: 400; line-height: 1.15; }
+
+.entete { background: linear-gradient(var(--ocre-clair), var(--ocre)); padding-block: 28px 32px; }
+.entete a { color: var(--encre); }
+.marque { color: var(--terre); font-size: 1.25rem; }
+h1 { margin-top: 10px; font-size: clamp(2rem, 9vw, 3.5rem); }
+.titre { margin-top: 6px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.accroche { margin-top: 14px; font-size: 1.3rem; }
+.entete .pile { margin-top: 14px; font-weight: 700; }
+
+.contacts { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 14px; }
+.contacts li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 7px; min-height: 44px; }
+.contacts span { font-weight: 700; }
+
+.bouton {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 13px 22px;
+  background: var(--nuit);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.entete a.bouton { color: #fff; }
+
+main { padding-block: 8px 48px; }
+section { padding-block: 28px; border-top: 1px solid var(--trait); }
+section:first-child { border-top: 0; }
+h2 { margin-bottom: 14px; color: var(--nuit); font-size: 1.6rem; }
+article + article { margin-top: 22px; }
+h3 { font-size: 1.25rem; }
+.role { color: var(--terre); font-weight: 700; }
+.points { padding-left: 1.1em; list-style: disc; }
+article .pile, .url { font-size: 0.95rem; }
+article .pile { color: #3d525a; }
+.url a { display: inline-block; padding-block: 4px; }
+dl div + div { margin-top: 6px; }
+dt { display: inline; font-weight: 700; }
+dd { display: inline; margin: 0; }
+
+/* Très gros caractères sur petit écran : les titres s’arrêtent avant de couper les mots. */
+@media screen {
+  h1 { font-size: min(clamp(2rem, 9vw, 3.5rem), 12vw); }
+  .titre { font-size: min(1.5rem, 8.5vw); }
+  h2 { font-size: min(1.6rem, 10vw); }
+  h3 { font-size: min(1.25rem, 8vw); }
 }
 
-.magnetic-btn {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.magnetic-btn:hover {
-  transform: scale(1.03);
+@media screen and (min-width: 56rem) {
+  section { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 28px; }
 }
 
-.lift-hover {
-  transition: transform 0.2s ease-in-out;
-}
-.lift-hover:hover {
-  transform: translateY(-1px);
+@page { size: A4; margin: 10mm 13mm; }
+
+@media print {
+  html { font-size: 12.2px; }
+  body { line-height: 1.34; }
+  .page { max-width: none; padding-inline: 0; }
+  .bouton { display: none; }
+  .entete { background: none; padding: 0 0 8px; border-bottom: 3px solid var(--ocre); }
+  .marque { font-size: 1.05rem; }
+  h1 { margin-top: 2px; font-size: 2.2rem; }
+  .titre { margin-top: 2px; font-size: 1.3rem; }
+  .accroche { margin-top: 4px; font-size: 1.05rem; }
+  .entete .pile { margin-top: 4px; }
+  .contacts { margin-top: 4px; column-gap: 18px; }
+  .contacts li { min-height: 0; }
+  a { text-decoration: none; }
+  main { padding: 0; }
+  section { padding-block: 7px; }
+  h2 { margin-bottom: 5px; font-size: 1.25rem; break-after: avoid; }
+  article { break-inside: avoid; }
+  article + article { margin-top: 5px; }
+  h3 { display: inline; font-size: 1.08rem; }
+  .role { display: inline; }
+  .role::before { content: "· "; }
+  h3 + .role { margin-left: 4px; }
+  article .pile, .url { font-size: 0.93rem; }
+  .url a { padding: 0; }
+  article .pile { display: inline; margin-right: 10px; }
+  .texte { display: inline; }
+  h3 + .texte::before { content: "· "; }
+  h3 + .texte { margin-left: 4px; }
+  .role + .texte::before { content: "\A"; white-space: pre; }
+  .url { display: inline; }
+  .texte + .url, article p.role + .url { margin-left: 8px; }
+  dl div + div { margin-top: 1px; }
 }
