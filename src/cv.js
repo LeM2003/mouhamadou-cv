@@ -22,7 +22,7 @@ export const profil =
 export const projets = [
   {
     nom: 'Liggeyo Campus',
-    role: 'Mon produit. Créateur et développeur.',
+    role: 'Mon produit. Créateur et développeur, depuis 2025.',
     lien: ['liggeyo.com', 'https://liggeyo.com'],
     points: [
       'Chaque formateur a sa propre école en ligne : vidéos, quiz, certificats, suivi des élèves.',
