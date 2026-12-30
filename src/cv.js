@@ -71,8 +71,8 @@ export const experiences = [
 ];
 
 export const competences = [
-  ['Web', 'Next.js, React, TypeScript, Tailwind CSS, Node.js'],
-  ['Données', 'PostgreSQL, Supabase, SQL, Python'],
+  ['Web', 'Next.js, React, TypeScript, Tailwind CSS, Node.js, PHP'],
+  ['Données', 'PostgreSQL, Supabase, SQL, Python, Power BI'],
   ['IA intégrée aux applications', 'Claude, Gemini, Groq'],
   ['Outils', 'Claude Code, Git, Linux, Vercel, Sentry'],
 ];
@@ -91,7 +91,6 @@ export const formations = [
     role: 'Octobre 2026 · deuxième sur neuf équipes, avec SénéCare AI (analyse prédictive)',
     lien: ['lnkd.in/p/egf2ctnv', 'https://lnkd.in/p/egf2ctnv'],
   },
-  { nom: 'Baccalauréat, série L2', role: '2022' },
 ];
 
 export const langues = 'Français · Anglais, niveau intermédiaire · Arabe, notions de base';
