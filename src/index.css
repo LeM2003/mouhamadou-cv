@@ -76,9 +76,9 @@ dd { display: inline; margin: 0; }
 /* Très gros caractères sur petit écran : les titres s’arrêtent avant de couper les mots. */
 @media screen {
   h1 { font-size: min(clamp(2rem, 9vw, 3.5rem), 12vw); }
-  .titre { font-size: min(1.5rem, 8.5vw); }
+  .titre { font-size: min(1.5rem, 12vw); }
   h2 { font-size: min(1.6rem, 10vw); }
-  h3 { font-size: min(1.25rem, 8vw); }
+  h3 { font-size: min(1.25rem, 10vw); }
 }
 
 @media screen and (min-width: 56rem) {
@@ -118,6 +118,5 @@ dd { display: inline; margin: 0; }
   h3 + .texte { margin-left: 4px; }
   .role + .texte::before { content: "\A"; white-space: pre; }
   .url { display: inline; }
-  .texte + .url, article p.role + .url { margin-left: 8px; }
   dl div + div { margin-top: 1px; }
 }

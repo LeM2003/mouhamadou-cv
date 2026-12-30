@@ -18,6 +18,7 @@ function Entree({ nom, role, lien, texte, points, pile }) {
         </ul>
       )}
       {pile && <p className="pile">{pile}</p>}
+      {' '}
       {lien && <p className="url"><Lien lien={lien} /></p>}
     </article>
   );
