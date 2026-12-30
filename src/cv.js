@@ -17,19 +17,20 @@ export const contacts = [
 ];
 
 export const profil =
-  'Je pars d’un besoin réel et j’en fais une application : des formateurs qui veulent être payés par Wave ou Orange Money, des vendeurs sans stock, des commerçants qui importent. Je prépare en parallèle un master en Data Science et IA.';
+  'Je conçois et je mets en ligne des applications web complètes, de la base de données à l’interface : Liggeyo Campus, mon produit, et NDIMBEUL, en équipe. Licence en statistiques et informatique décisionnelle, master Data Science et IA en cours.';
 
 export const projets = [
   {
     nom: 'Liggeyo Campus',
-    role: 'Mon produit. Créateur, depuis 2025.',
+    role: 'Mon produit. Créateur et développeur.',
     lien: ['liggeyo.com', 'https://liggeyo.com'],
     points: [
       'Chaque formateur a sa propre école en ligne : vidéos, quiz, certificats, suivi des élèves.',
       'L’élève paie par Wave ou Orange Money et envoie sa référence ; le formateur vérifie, puis ouvre le cours.',
-      'Les données de chaque école restent séparées dans la base (PostgreSQL, règles d’accès par ligne).',
+      'Les données de chaque école restent séparées dans la base (PostgreSQL, Row Level Security).',
+      'Plus de 1 300 tests automatisés, lancés à chaque pull request (GitHub Actions) ; erreurs suivies avec Sentry.',
     ],
-    pile: 'Next.js, React, TypeScript, Supabase, Sentry, Vercel',
+    pile: 'Next.js, React, TypeScript, Supabase, Vitest, Sentry, Vercel',
   },
   {
     nom: 'NDIMBEUL',
@@ -74,7 +75,7 @@ export const competences = [
   ['Web', 'Next.js, React, TypeScript, Tailwind CSS, Node.js, PHP'],
   ['Données', 'PostgreSQL, Supabase, SQL, Python, Power BI'],
   ['IA intégrée aux applications', 'Claude, Gemini, Groq'],
-  ['Outils', 'Claude Code, Git, Linux, Vercel, Sentry'],
+  ['Outils', 'Git, GitHub Actions, Vitest, Sentry, Vercel, Linux, Claude Code'],
 ];
 
 export const formations = [
@@ -88,7 +89,7 @@ export const formations = [
   },
   {
     nom: 'Bootcamp IA GalsenAI × Umef Tech Community',
-    role: 'Octobre 2026 · deuxième sur neuf équipes, avec SénéCare AI (analyse prédictive)',
+    role: 'Octobre 2026 · deuxième sur neuf équipes, avec SénéCare AI : prédire le coût annuel de santé des assurés d’une mutuelle',
     lien: ['lnkd.in/p/egf2ctnv', 'https://lnkd.in/p/egf2ctnv'],
   },
 ];
